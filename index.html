@@ -201,3 +201,17 @@
         input.value = '';
 
         var lower = text.toLowerCase();
+var reply = "Great question! Try asking about 'rocket staging', 'LEO orbit', 'black holes', or 'TASA' to test the built-in knowledge engine.";
+for (var i = 0; i < db.length; i++) {
+for (var j = 0; j < db[i].k.length; j++) {
+if (lower.indexOf(db[i].k[j]) !== -1) {
+reply = db[i].a;
+break;
+}
+}
+}
+setTimeout(function() {
+log.innerHTML += '' + reply + '';
+log.scrollTop = log.scrollHeight;
+}, 300);
+}
