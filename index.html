@@ -5,32 +5,23 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>AI Space and Aerospace Knowledge Website</title>
     <style>
-        :root {
-            --bg-dark: #0b0d17;
-            --bg-card: #1e293b;
-            --bg-card-hover: #334155;
-            --accent: #38bdf8;
-            --text-main: #ffffff;
-            --text-muted: #94a3b8;
-        }
         * { box-sizing: border-box; margin: 0; padding: 0; }
         body {
-            background-color: var(--bg-dark);
-            color: var(--text-main);
+            background-color: #0b0d17;
+            color: #ffffff;
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
             line-height: 1.6;
             padding: 20px;
         }
         .container { max-width: 850px; margin: 0 auto; padding-top: 30px; }
         .header { text-align: center; margin-bottom: 35px; }
-        .header h1 { color: var(--accent); font-size: 2rem; margin-bottom: 10px; }
-        .header p { color: var(--text-muted); font-size: 1.05rem; }
+        .header h1 { color: #79d4fb; font-size: 2rem; margin-bottom: 10px; }
+        .header p { color: #94a3b8; font-size: 1.05rem; }
 
-        /* 首頁四個主按鈕 */
         .menu-list { display: flex; flex-direction: column; gap: 15px; max-width: 550px; margin: 0 auto; }
         .menu-btn {
-            background: var(--bg-card);
-            color: var(--text-main);
+            background: #233044;
+            color: #ffffff;
             border: 1px solid #334155;
             border-radius: 12px;
             padding: 20px;
@@ -38,25 +29,22 @@
             cursor: pointer;
             transition: all 0.2s;
             text-align: center;
-            text-decoration: none;
-            display: block;
+            width: 100%;
         }
         .menu-btn:hover {
-            background: var(--bg-card-hover);
-            border-color: var(--accent);
+            background: #334155;
+            border-color: #38bdf8;
             transform: translateY(-2px);
-            color: var(--accent);
+            color: #38bdf8;
         }
 
-        /* 內頁區塊 */
-        .page-section { display: none; animation: fadeIn 0.3s ease; }
+        .page-section { display: none; }
         .page-section.active { display: block; }
-        @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
 
         .back-btn {
             background: transparent;
-            color: var(--accent);
-            border: 1px solid var(--accent);
+            color: #38bdf8;
+            border: 1px solid #38bdf8;
             padding: 8px 16px;
             border-radius: 8px;
             cursor: pointer;
@@ -66,18 +54,18 @@
         .back-btn:hover { background: rgba(56, 189, 248, 0.15); }
 
         .info-card {
-            background: var(--bg-card);
+            background: #1e293b;
             border-radius: 12px;
             padding: 22px;
             margin-bottom: 16px;
             border: 1px solid #334155;
         }
-        .info-card h3 { color: var(--accent); margin-bottom: 8px; }
+        .info-card h3 { color: #38bdf8; margin-bottom: 8px; }
         .info-card p { color: #cbd5e1; margin-bottom: 12px; }
         .ext-link {
             display: inline-block;
             color: #0f172a;
-            background: var(--accent);
+            background: #38bdf8;
             padding: 6px 14px;
             border-radius: 6px;
             text-decoration: none;
@@ -88,15 +76,14 @@
         }
         .ext-link:hover { opacity: 0.9; }
 
-        /* AI 問答區 */
-        .chat-box { background: var(--bg-card); padding: 20px; border-radius: 12px; }
+        .chat-box { background: #1e293b; padding: 20px; border-radius: 12px; }
         .chat-log { height: 240px; overflow-y: auto; background: #0f172a; padding: 15px; border-radius: 8px; margin-bottom: 12px; display: flex; flex-direction: column; gap: 10px; }
         .msg { padding: 10px 14px; border-radius: 10px; max-width: 80%; font-size: 0.95rem; }
-        .msg.ai { background: #1e293b; align-self: flex-start; }
+        .msg.ai { background: #1e293b; align-self: flex-start; border: 1px solid #334155; }
         .msg.user { background: #0284c7; align-self: flex-end; }
         .input-row { display: flex; gap: 10px; }
         .input-row input { flex: 1; padding: 10px; border-radius: 8px; border: 1px solid #334155; background: #0f172a; color: white; }
-        .input-row button { background: var(--accent); color: #0f172a; border: none; padding: 0 20px; border-radius: 8px; font-weight: bold; cursor: pointer; }
+        .input-row button { background: #38bdf8; color: #0f172a; border: none; padding: 0 20px; border-radius: 8px; font-weight: bold; cursor: pointer; }
     </style>
 </head>
 <body>
@@ -104,14 +91,14 @@
 <div class="container">
     <div id="home" class="page-section active">
         <div class="header">
-            <h1>🚀 AI space and aerospace knowledge website</h1>
+            <h1>AI space and aerospace knowledge website</h1>
             <p>Welcome to your home for space and aerospace engineering knowledge</p>
         </div>
         <div class="menu-list">
-            <button class="menu-btn" onclick="openPage('knowledge')"> Introduction to space and aerospace knowledge</button>
-            <button class="menu-btn" onclick="openPage('planets')"> Information on planets and space exploration</button>
-            <button class="menu-btn" onclick="openPage('qa')"> AI-powered space and aerospace Q&A</button>
-            <button class="menu-btn" onclick="openPage('careers')"> Aerospace engineering career introduction</button>
+            <button class="menu-btn" onclick="openPage('knowledge')">Introduction to space and aerospace knowledge</button>
+            <button class="menu-btn" onclick="openPage('planets')">Information on planets and space exploration</button>
+            <button class="menu-btn" onclick="openPage('qa')">AI-powered space and aerospace Q&A</button>
+            <button class="menu-btn" onclick="openPage('careers')">Aerospace engineering career introduction</button>
         </div>
     </div>
 
@@ -129,7 +116,7 @@
         </div>
         <div class="info-card">
             <h3>2. Orbital Mechanics & Satellites</h3>
-            <p>Satellites operate in Low Earth Orbit (LEO) for imaging and communications, or Geostationary Orbit (GEO) for weather monitoring. Hohmann transfers are used to change orbits efficiently.</p>
+            <p>Satellites operate in Low Earth Orbit (LEO) for imaging and communications, or Geostationary Orbit (GEO) for weather monitoring.</p>
             <a class="ext-link" href="https://nasa.gov" target="_blank">🔗 NASA Science Portal</a>
             <a class="ext-link" href="https://tasa.org.tw" target="_blank">🔗 Taiwan Space Agency (TASA)</a>
         </div>
@@ -138,16 +125,16 @@
     <div id="planets" class="page-section">
         <button class="back-btn" onclick="openPage('home')">← Back to Home</button>
         <div class="header">
-            <h1> Planets & Space Exploration</h1>
+            <h1>Planets & Space Exploration</h1>
             <p>Explore our solar system and active deep-space missions</p>
         </div>
         <div class="info-card">
-            <h3> Mars Exploration (Perseverance & Curiosity)</h3>
+            <h3>Mars Exploration (Perseverance & Curiosity)</h3>
             <p>Mars features Olympus Mons, the largest volcano in the solar system. NASA's rovers are currently searching Jezero Crater for signs of ancient microbial life.</p>
             <a class="ext-link" href="https://nasa.gov" target="_blank">🔗 NASA Mars Exploration</a>
         </div>
         <div class="info-card">
-            <h3> The Moon & Artemis Program</h3>
+            <h3>The Moon & Artemis Program</h3>
             <p>Humanity is returning to the Moon through the Artemis missions to establish a sustainable lunar base near the South Pole.</p>
             <a class="ext-link" href="https://nasa.gov" target="_blank">🔗 NASA Artemis Missions</a>
         </div>
@@ -170,15 +157,14 @@
         </div>
     </div>
 
-    <!-- 頁面 4：航太工程職涯介紹 -->
     <div id="careers" class="page-section">
         <button class="back-btn" onclick="openPage('home')">← Back to Home</button>
         <div class="header">
-            <h1> Aerospace Engineering Careers</h1>
+            <h1>🛰️ Aerospace Engineering Careers</h1>
             <p>Key engineering roles and skills needed in the space industry</p>
         </div>
         <div class="info-card">
-            <h3> Propulsion Engineer</h3>
+            <h3>Propulsion Engineer</h3>
             <p>Designs liquid/solid rocket engines and thruster systems. Key subjects: Thermodynamics, Fluid Mechanics, Aerospace Engineering.</p>
         </div>
         <div class="info-card">
@@ -191,34 +177,27 @@
 
 <script>
     function openPage(pageId) {
-        document.querySelectorAll('.page-section').forEach(p => p.classList.remove('active'));
+        var pages = document.querySelectorAll('.page-section');
+        for (var i = 0; i < pages.length; i++) {
+            pages[i].classList.remove('active');
+        }
         document.getElementById(pageId).classList.add('active');
         window.scrollTo(0, 0);
     }
 
-    const db = [
+    var db = [
         { k: ["rocket", "stage", "staging"], a: "Rocket staging drops empty fuel tanks during flight, drastically reducing vehicle weight so the upper stage can reach orbital velocity." },
-        { k: ["leo", "orbit"], a: "Low Earth Orbit sits 160–2,000 km above Earth. It is ideal for Earth observation satellites, the ISS, and Starlink constellations." },
+        { k: ["leo", "orbit"], a: "Low Earth Orbit (LEO) sits 160–2,000 km above Earth. It is ideal for Earth observation satellites, the ISS, and Starlink constellations." },
+        { k: ["black hole"], a: "A black hole forms when a massive star collapses at the end of its life, creating gravity so strong that not even light can escape." },
+        { k: ["tasa", "taiwan"], a: "Taiwan TASA  develops satellites like FORMOSAT-5, FORMOSAT-7, and Triton for Earth observation and weather forecasting." }
+    ];
 
-{ k: ["black hole"], a: "A black hole forms when a massive star collapses at the end of its life, creating gravity so strong that not even light can escape." },
-{ k: ["tasa", "taiwan"], a: "🇹🇼 TASA (Taiwan Space Agency) develops satellites like FORMOSAT-5, FORMOSAT-7, and Triton for Earth observation and weather forecasting." }
-];
-function askAI() {
-const input = document.getElementById('q-input');
-const text = input.value.trim();
-if (!text) return;
-const log = document.getElementById('chat-log');
-log.innerHTML += <div class="msg user">${text}</div>;
-input.value = '';
-const lower = text.toLowerCase();
-const match = db.find(item => item.k.some(word => lower.includes(word)));
-const reply = match ? match.a : "Great question! Try asking about 'rocket staging', 'LEO orbit', 'black holes', or 'TASA' to test the built-in knowledge engine.";
-setTimeout(() => {
-log.innerHTML += <div class="msg ai">${reply}</div>;
-log.scrollTop = log.scrollHeight;
-}, 300);
-}
+    function askAI() {
+        var input = document.getElementById('q-input');
+        var text = input.value.trim();
+        if (!text) return;
+        var log = document.getElementById('chat-log');
+        log.innerHTML += '<div class="msg user">' + text + '</div>';
+        input.value = '';
 
-</script>
-</body>
-</html>
+        var lower = text.toLowerCase();
